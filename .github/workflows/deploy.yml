@@ -1,15 +1,24 @@
-name: Deploy to Production
+# DEPRECATED: Automatic push-based SSH/rsync deployment to the persistent Linode VPS
+# has been replaced by the centralized bundler & container workflow in `server-game-manager`
+# (`python scripts/bundle_all.py` / Docker / Cloud Run).
+#
+# Automatic `on: push` triggers have been disabled so commits do not fail when
+# the on-demand server is spun down.
+
+name: "[DEPRECATED] Legacy SSH Deploy to Linode"
 
 on:
-  push:
-    branches:
-      - main
-      - master
   workflow_dispatch:
+    inputs:
+      confirm_legacy_deploy:
+        description: "Type 'yes' to run legacy SSH rsync to a running server"
+        required: true
+        default: "no"
 
 jobs:
   deploy:
-    name: Deploy to Hefty Raccoon Arcade
+    name: Legacy SSH Rsync (jj-game-prototype)
+    if: ${{ github.event.inputs.confirm_legacy_deploy == 'yes' }}
     runs-on: ubuntu-latest
 
     steps:
